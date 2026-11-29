@@ -3,6 +3,7 @@ package ru.netology.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+@Table(name = "persons")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -10,17 +11,17 @@ import lombok.*;
 @Setter
 @ToString
 @Entity
+@IdClass(Person.class)
 public class Person {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
-
     @Column(length = 15)
     private String name;
 
+    @Id
     @Column(length = 30)
     private String surname;
 
+    @Id
     @Column(nullable = false)
     private int age;
 

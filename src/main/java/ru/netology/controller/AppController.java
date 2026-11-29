@@ -28,7 +28,6 @@ public class AppController {
         if (!personList.isEmpty()) {
             for (Person person : personList) {
                 personsListResponse.persons().add(new PersonResponse(
-                        person.getId(),
                         person.getName(),
                         person.getSurname(),
                         person.getAge(),
