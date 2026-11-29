@@ -22,7 +22,6 @@ public class Person {
     private String surname;
 
     @Column(nullable = false)
-//    @Check(constraints = "age BETWEEN 0 AND 100") // TODO: Нужно проверить
     private int age;
 
     @Column(length = 11, nullable = false)

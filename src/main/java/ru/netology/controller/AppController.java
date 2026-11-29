@@ -21,28 +21,13 @@ public class AppController {
         this.appService = appService;
     }
 
-//    @GetMapping("/persons/by-city")
-//    public ResponseEntity<String> getPersons(@RequestParam("city") String city) {
-//        List<Person> personList = appService.getPersons(city);
-//        if (!personList.isEmpty()) {
-//            StringBuilder personTest = new StringBuilder();
-//            for (Person person : personList) {
-//                personTest.append(person.getName());
-//            }
-//
-//            return ResponseEntity.ok(personTest.toString());
-//        }
-//
-//        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Пользователей из города " + city + " нет!");
-//    }
-
     @GetMapping("/persons/by-city")
     public ResponseEntity<PersonsListResponse> getPersons(@RequestParam("city") String city) {
         List<Person> personList = appService.getPersons(city);
         PersonsListResponse personsListResponse = new PersonsListResponse(new ArrayList<>());
         if (!personList.isEmpty()) {
             for (Person person : personList) {
-                personsListResponse.personsResponses().add(new PersonResponse(
+                personsListResponse.persons().add(new PersonResponse(
                         person.getId(),
                         person.getName(),
                         person.getSurname(),
