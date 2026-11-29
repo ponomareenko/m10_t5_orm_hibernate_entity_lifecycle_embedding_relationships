@@ -15,6 +15,10 @@ public class AppService {
     }
 
     public List<Person> getPersons(String city) {
-        return commandLineApp.
+        try {
+            return commandLineApp.getPersons(city);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
