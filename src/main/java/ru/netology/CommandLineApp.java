@@ -9,6 +9,7 @@ import ru.netology.entity.Person;
 import ru.netology.entity.repositories.PersonRepository;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Repository
 public class CommandLineApp {
@@ -31,5 +32,52 @@ public class CommandLineApp {
     @Transactional
     public List<Person> getPersonsByNameAndSurname(String name, String surname) {
         return personRepository.findByNameAndSurname(name, surname);
+    }
+
+    @Transactional
+    public Person addPerson(
+            String name,
+            String surname,
+            int age,
+            String phoneNumber,
+            String cityOfLiving
+    ) {
+        var newPerson = Person.builder()
+                .name(name)
+                .surname(surname)
+                .age(age)
+                .phoneNumber(phoneNumber)
+                .cityOfLiving(cityOfLiving)
+                .build();
+
+        return personRepository.save(newPerson);
+    }
+
+    @Transactional
+    public Person updatePerson(
+            String name,
+            String surname,
+            int age,
+            String phoneNumber,
+            String cityOfLiving
+    ) {
+        var updatablePerson = personRepository.findFirst1ByNameAndSurnameAndAge(name, surname, age)
+                .orElseThrow(() -> new NoSuchElementException("Пользователь не найден"));
+
+        updatablePerson.setPhoneNumber(phoneNumber);
+        updatablePerson.setCityOfLiving(cityOfLiving);
+
+        return updatablePerson;
+    }
+
+    @Transactional
+    public boolean deletePerson(
+            String name,
+            String surname,
+            int age
+    ) {
+        long deleted = personRepository.deleteByNameAndSurnameAndAge(name, surname, age);
+
+        return deleted == 1;
     }
 }

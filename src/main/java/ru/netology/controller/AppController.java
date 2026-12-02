@@ -3,10 +3,11 @@ package ru.netology.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import ru.netology.dto.CreatePersonRequest;
 import ru.netology.dto.PersonResponse;
 import ru.netology.dto.PersonsListResponse;
+import ru.netology.dto.UpdatePersonRequest;
 import ru.netology.entity.Person;
 import ru.netology.service.AppService;
 
@@ -37,6 +38,41 @@ public class AppController {
     public ResponseEntity<PersonsListResponse> getPersonsNameAndSurname(@RequestParam("name") String name, @RequestParam("surname") String surname) {
         List<Person> personList = appService.getPersonsNameAndSurname(name, surname);
         return responseListPerson(personList);
+    }
+
+    @PostMapping("/persons")
+    public ResponseEntity<Person> addPerson(@RequestBody CreatePersonRequest createPersonRequest) {
+        return ResponseEntity.ok(appService.addPerson(
+                createPersonRequest.name(),
+                createPersonRequest.surname(),
+                createPersonRequest.age(),
+                createPersonRequest.phoneNumber(),
+                createPersonRequest.cityOfLiving()));
+    }
+
+    @PatchMapping("/persons/by-name-surname")
+    public ResponseEntity<Person> updatePerson(
+            @RequestParam("name") String name,
+            @RequestParam("surname") String surname,
+            @RequestParam("age") int age,
+            @RequestBody UpdatePersonRequest updatePersonRequest) {
+        return ResponseEntity.ok(appService.updatePerson(
+                name,
+                surname,
+                age,
+                updatePersonRequest.phoneNumber(),
+                updatePersonRequest.cityOfLiving()));
+    }
+
+    @DeleteMapping("/persons/by-name-surname")
+    public ResponseEntity<String> deletePerson(
+            @RequestParam("name") String name,
+            @RequestParam("surname") String surname,
+            @RequestParam("age") int age) {
+        if (appService.deletePerson(name, surname, age)) {
+            return ResponseEntity.ok("Успешно удален, пользователь " + name + " " + surname + " " + age);
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Ошибка! Не удален пользователь " + name + " " + surname + " " + age);
     }
 
     private ResponseEntity<PersonsListResponse> responseListPerson(List<Person> personList) {

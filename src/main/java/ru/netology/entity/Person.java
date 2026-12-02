@@ -11,7 +11,7 @@ import lombok.*;
 @Setter
 @ToString
 @Entity
-@IdClass(Person.class)
+@IdClass(PersonId.class)
 public class Person {
     @Id
     @Column(length = 15)
