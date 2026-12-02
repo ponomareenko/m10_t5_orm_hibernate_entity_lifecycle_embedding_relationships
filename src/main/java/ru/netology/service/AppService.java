@@ -21,4 +21,20 @@ public class AppService {
             throw new RuntimeException(e);
         }
     }
+
+    public List<Person> getLessAge(int age) {
+        try {
+            return commandLineApp.getPersonsByLessAge(age);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Person> getPersonsNameAndSurname(String name, String surname) {
+        try {
+            return commandLineApp.getPersonsByNameAndSurname(name, surname);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

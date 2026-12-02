@@ -9,4 +9,8 @@ import java.util.List;
 @Repository
 public interface PersonRepository extends JpaRepository<Person, Long> {
     List<Person> findByCityOfLiving(String cityOfLiving);
+
+    List<Person> findByAgeBetweenOrderByAge(int min, int max);
+
+    List<Person> findByNameAndSurname(String name, String surname);
 }

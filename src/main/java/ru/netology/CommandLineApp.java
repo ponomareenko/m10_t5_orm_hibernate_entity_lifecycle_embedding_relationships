@@ -20,12 +20,16 @@ public class CommandLineApp {
 
     @Transactional
     public List<Person> getPersonsByCity(String city) {
-        // Старый
-//        return em.createQuery("""
-//                SELECT person FROM Person person WHERE cityOfLiving = :city ORDER BY person.cityOfLiving
-//                """, Person.class)
-//            .setParameter("city", city).getResultList();
-
         return personRepository.findByCityOfLiving(city);
+    }
+
+    @Transactional
+    public List<Person> getPersonsByLessAge(int age) {
+        return personRepository.findByAgeBetweenOrderByAge(0, age);
+    }
+
+    @Transactional
+    public List<Person> getPersonsByNameAndSurname(String name, String surname) {
+        return personRepository.findByNameAndSurname(name, surname);
     }
 }

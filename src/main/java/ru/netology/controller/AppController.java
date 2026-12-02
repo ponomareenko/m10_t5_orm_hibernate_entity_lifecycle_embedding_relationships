@@ -24,6 +24,22 @@ public class AppController {
     @GetMapping("/persons/by-city")
     public ResponseEntity<PersonsListResponse> getPersons(@RequestParam("city") String city) {
         List<Person> personList = appService.getPersons(city);
+        return responseListPerson(personList);
+    }
+
+    @GetMapping("/persons/by-age")
+    public ResponseEntity<PersonsListResponse> getLessAge(@RequestParam("age") int age) {
+        List<Person> personList = appService.getLessAge(age);
+        return responseListPerson(personList);
+    }
+
+    @GetMapping("/persons/by-name-surname")
+    public ResponseEntity<PersonsListResponse> getPersonsNameAndSurname(@RequestParam("name") String name, @RequestParam("surname") String surname) {
+        List<Person> personList = appService.getPersonsNameAndSurname(name, surname);
+        return responseListPerson(personList);
+    }
+
+    private ResponseEntity<PersonsListResponse> responseListPerson(List<Person> personList) {
         PersonsListResponse personsListResponse = new PersonsListResponse(new ArrayList<>());
         if (!personList.isEmpty()) {
             for (Person person : personList) {
