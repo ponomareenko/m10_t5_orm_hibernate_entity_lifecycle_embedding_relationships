@@ -26,8 +26,8 @@ public class Person {
     private int age;
 
     @Column(length = 11, nullable = false)
-    private String phone_number;
+    private String phoneNumber;
 
     @Column(length = 90)
-    private String city_of_living;
+    private String cityOfLiving;
 }

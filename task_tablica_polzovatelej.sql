@@ -4,12 +4,12 @@ CREATE TABLE m10_t5.persons (
 	name VARCHAR(15),
 	surname VARCHAR(30),
 	age INTEGER CHECK (age BETWEEN 0 AND 100),
-	phone_number VARCHAR(11) NOT NULL UNIQUE,
-	city_of_living VARCHAR(50),
+    phoneNumber VARCHAR(11) NOT NULL UNIQUE,
+    cityOfLiving VARCHAR(50),
 	PRIMARY KEY (name, surname, age)
 );
 
-INSERT INTO m10_t5.persons (name, surname, age, phone_number, city_of_living)
+INSERT INTO m10_t5.persons (name, surname, age, phoneNumber, cityOfLiving)
 VALUES
     ('Alex', 'Smirnov', 25, '89161234567', 'Moscow'),
     ('Ivan', 'Petrov', 34, '89262345678', 'Kislovodsk'),
@@ -21,7 +21,7 @@ VALUES
     ('Pavel', 'Orlov', 31, '89878901234', 'Rostov');
 
 SELECT name, surname FROM m10_t5.persons
-WHERE city_of_living = 'Moscow'
+WHERE cityOfLiving = 'Moscow'
 LIMIT 500;
 
 SELECT * FROM m10_t5.persons

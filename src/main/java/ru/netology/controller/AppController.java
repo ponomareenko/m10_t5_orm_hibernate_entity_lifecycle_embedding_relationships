@@ -31,8 +31,8 @@ public class AppController {
                         person.getName(),
                         person.getSurname(),
                         person.getAge(),
-                        person.getPhone_number(),
-                        person.getCity_of_living()
+                        person.getPhoneNumber(),
+                        person.getCityOfLiving()
                 ));
             }
             return ResponseEntity.ok(personsListResponse);

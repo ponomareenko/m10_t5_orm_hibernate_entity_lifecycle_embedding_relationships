@@ -2,7 +2,7 @@ package ru.netology.service;
 
 import org.springframework.stereotype.Service;
 import ru.netology.entity.Person;
-import ru.netology.entity.repositones.CommandLineApp;
+import ru.netology.CommandLineApp;
 
 import java.util.List;
 
