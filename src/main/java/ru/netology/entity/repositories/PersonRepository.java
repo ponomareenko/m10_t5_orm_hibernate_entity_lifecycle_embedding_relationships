@@ -12,7 +12,7 @@ import java.util.Optional;
 public interface PersonRepository extends JpaRepository<Person, PersonId> {
     List<Person> findByCityOfLiving(String cityOfLiving);
 
-    List<Person> findByAgeBetweenOrderByAge(int min, int max);
+    List<Person> findByAgeLessThanOrderByAge(int age);
 
     List<Person> findByNameAndSurname(String name, String surname);
 
