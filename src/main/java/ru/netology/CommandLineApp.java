@@ -26,7 +26,7 @@ public class CommandLineApp {
 
     @Transactional
     public List<Person> getPersonsByLessAge(int age) {
-        return personRepository.findByAgeBetweenOrderByAge(0, age);
+        return personRepository.findByAgeLessThanOrderByAgeAsc(age);
     }
 
     @Transactional

@@ -14,19 +14,24 @@ import java.util.Optional;
 @Repository
 public interface PersonRepository extends JpaRepository<Person, PersonId> {
 
-    @Query("SELECT p FROM Person p WHERE p.cityOfLiving = :cityOfLiving")
+    @Query(value = "SELECT * FROM persons WHERE city_of_living = :cityOfLiving",
+            nativeQuery = true)
     List<Person> findByCityOfLiving(@Param("cityOfLiving") String cityOfLiving);
 
-    @Query("SELECT p FROM Person p WHERE p.age > :min AND p.age < :max ORDER BY p.age")
-    List<Person> findByAgeBetweenOrderByAge(@Param("min") int min, @Param("max") int max);
+    @Query(value = "SELECT * FROM persons WHERE age < :age ORDER BY age",
+            nativeQuery = true)
+    List<Person> findByAgeLessThanOrderByAgeAsc(@Param("age") int age);
 
-    @Query("SELECT p FROM Person p WHERE p.name = :name AND p.surname = :surname")
+    @Query(value = "SELECT * FROM persons WHERE name = :name AND surname = :surname",
+            nativeQuery = true)
     List<Person> findByNameAndSurname(@Param("name") String name, @Param("surname") String surname);
 
-    @Query("SELECT p FROM Person p WHERE p.name = :name AND p.surname = :surname AND p.age = :age LIMIT 1")
+    @Query(value = "SELECT * FROM persons WHERE name = :name AND surname = :surname AND age = :age LIMIT 1",
+            nativeQuery = true)
     Optional<Person> findFirst1ByNameAndSurnameAndAge(@Param("name") String name, @Param("surname") String surname, @Param("age") int age);
 
     @Modifying
-    @Query("DELETE FROM Person p WHERE p.name = :name AND p.surname = :surname AND p.age = :age")
+    @Query(value = "DELETE FROM persons WHERE name = :name AND surname = :surname AND age = :age",
+            nativeQuery = true)
     int deleteByNameAndSurnameAndAge(@Param("name") String name, @Param("surname") String surname, @Param("age") int age);
 }
